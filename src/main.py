@@ -2,7 +2,6 @@ import sqlite3
 import os
 import sys
 
-# Ensure we can find the modules in 'src'
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 # Import our generator modules
@@ -12,7 +11,6 @@ from src.generators.tasks import run_task_generation
 from src.generators.metadata import run_metadata_generation
 
 # --- CONFIGURATION ---
-# Save the database inside the 'output' folder
 OUTPUT_DIR = "output"
 DB_NAME = os.path.join(OUTPUT_DIR, "asana_simulation.sqlite")
 SCHEMA_FILE = "schema.sql"
@@ -53,13 +51,9 @@ def main():
     
     # 2. Run Generators in sequence
     try:
-        # 2. Run Generators
         run_user_generation(conn)
-
         run_project_generation(conn)
-
         run_task_generation(conn)
-
         run_metadata_generation(conn)
     
     except Exception as e:
